@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Insert title here</title>
+
+<script type="text/javascript">
+
+	function fimg(csrc){
+		
+		window.document.images["img"].src = csrc;
+		
+	}
+	
+	function textCopy(){
+		
+		var f = document.myForm;
+		
+		var cvalue;
+		
+		cvalue = f.chk.checked;
+		
+		if(cvalue==true){
+			f.client2.value = f.client1.value;
+		}else{
+			f.client2.value="";
+		}
+		
+	}
+	
+	function fcheckAll(){
+		
+		var f1 = document.myForm1;
+		
+		var clength = f1["sul"].length;
+		
+		for(var i=0;i<clength;i++){
+			f1["sul"][i].checked = true;
+		}
+		
+	}
+	
+	function fcheckDel(){
+		
+		var f1 = document.myForm1;
+		
+		var clength = f1["sul"].length;
+		
+		for(var i=0;i<clength;i++){
+			f1["sul"][i].checked = false;
+		}
+		
+	}
+	
+	function bestpoll(){
+		
+		var f2 = document.myForm2;
+		
+		var clength = f2.bestsul.length;
+		
+		for(var i=0;i<clength;i++){
+			
+			if(f2.bestsul[i].checked==true){
+				
+				alert(f2.bestsul[i].value + "를(을) 좋아하는구나..")
+				return;
+			}
+			
+		}
+		
+		window.alert("술 싫어하냐?")
+		
+		
+	}
+	
+	function emailCheck(){
+		
+		var f3 = document.myForm3;
+		
+		var clength = f3.emailSel.options.length;
+		
+		var cindex = f3.emailSel.selectedIndex;
+		
+		//alert(clength + ":" + cindex);
+		
+		f3.email2.value="";
+		
+		if(cindex==(clength-1)){
+			
+			f3.email2.readOnly = false;
+			
+		}else{
+			
+			f3.email2.value = f3.emailSel.options[cindex].value;
+			f3.email2.readOnly = true;
+			
+		}
+	}
+	
+	
+	
+	
+
+</script>
+</head>
+<body>
+
+<img alt="" src="./image/13798939b.jpg" width="300" height="300" name="img">
+<br/><br/>
+<img alt="" src="./image/13798939b.jpg" width="80" height="80"
+onmouseover="fimg(this.src)">
+
+<img alt="" src="./image/13798939c.jpg" width="80" height="80"
+onmouseover="fimg(this.src)">
+
+<img alt="" src="./image/13798939e.jpg" width="80" height="80"
+onmouseover="fimg(this.src)">
+
+<img alt="" src="./image/13798939f.jpg" width="80" height="80"
+onmouseover="fimg(this.src)">
+<br/><br/>
+
+<form action="" name="myForm">
+주문고객 정보 - 주소 <input type="text" size="40" name="client1">
+<input type="checkbox" name="chk" onclick="textCopy();"/>
+배송장소가 위와 동일<br/>
+배송장소 정보 - 주소 <input type="text" size="40" name="client2">
+
+</form>
+
+<br/><br/><br/>
+
+<h3>좋아하는 술종류</h3><br/>
+<form action="" name="myForm1">
+<a href = "javascript:fcheckAll()">전체선택</a><br/>
+<a href = "javascript:fcheckDel()">전체해제</a><br/>
+
+<input type="checkbox" name="sul"/>위스키<br/>
+<input type="checkbox" name="sul"/>보드카<br/>
+<input type="checkbox" name="sul"/>생맥주<br/>
+<input type="checkbox" name="sul"/>소주<br/>
+<input type="checkbox" name="sul"/>막걸리<br/>
+<input type="checkbox" name="sul"/>와인<br/>
+<input type="checkbox" name="sul"/>칵테일<br/>
+<input type="checkbox" name="sul"/>꼬냑<br/>
+<input type="checkbox" name="sul"/>데낄라<br/>
+</form>
+
+<br/><br/><br/>
+
+<h3>가장 좋아하는 술종류</h3><br/>
+<form action="" name="myForm2">
+
+<input type="radio" name="bestsul" value="위스키"/>위스키<br/>
+<input type="radio" name="bestsul" value="보드카"/>보드카<br/>
+<input type="radio" name="bestsul" value="생맥주"/>생맥주<br/>
+<input type="radio" name="bestsul" value="소주"/>소주<br/>
+<input type="radio" name="bestsul" value="막걸리"/>막걸리<br/>
+<input type="radio" name="bestsul" value="와인"/>와인<br/>
+<input type="radio" name="bestsul" value="칵테일"/>칵테일<br/>
+<input type="radio" name="bestsul" value="꼬냑"/>꼬냑<br/>
+<input type="radio" name="bestsul" value="데낄라"/>데낄라<br/>
+
+<a href="javascript:bestpoll();">
+<img alt="투표" src="./image/btn_poll01.gif">
+</a>
+
+</form>
+
+<br/><br/><br/>
+
+<form action=""name="myForm3">
+
+email 주소
+<input type="text" name="email1">
+@
+<input type="text" name="email2" readonly="readonly">
+
+<select name="emailSel" onchange="emailCheck();">
+	<option value="">선택</option>
+	<option value="naver.com">네이버</option>
+	<option value="daum.net">다음</option>
+	<option value="yahoo.com">야후</option>
+	<option value="nate.com">네이트</option>
+	<option value="">직접선택</option>
+
+</select>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+

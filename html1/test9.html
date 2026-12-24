@@ -1,0 +1,38 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Insert title here</title>
+
+<script type="text/javascript">
+
+document.write("함수 외부입니다<br/>")
+
+test1();
+
+function test1(){
+  document.write("함수 내부입니다<br/>")
+
+}  
+
+function test2(color){
+	document.bgColor=color;
+}
+//test2('red');
+
+</script>
+
+
+</head>
+<!-- body onload="test1();"> -->
+<body>
+<h1>배경색 선택하기</h1><br/>
+
+<input type="radio" name="r1" checked="checked" onclieck="test2('white')">white</br/>
+<input type="radio" name="r1" onclick="test2('red')">red</br/>
+<input type="radio" name="r1" onclick="test2('skyblue')">skyblue</br/>
+<input type="radio" name="r1" onclick="test2('yellow')">yellow</br/>
+
+
+</body>
+</html>

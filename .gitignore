@@ -1,0 +1,10 @@
+# compiled classes
+*.class
+
+# third-party libraries (see README)
+WEB-INF/lib/*.jar
+
+# IDE
+.idea/
+.vscode/
+*.iml
